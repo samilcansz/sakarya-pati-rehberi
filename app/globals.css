@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  /* Renkler — Bölüm 7 (canlı palet). Eski adlar yeni değerlere eşlendi; tüm sayfalar aynı paleti kullanır. */
+  --color-white: #ffffff;
+  --color-card: #ffffff;
+  --color-cream: #f6fbf7;          /* form alanı / hafif yüzey */
+  --color-mint-soft: #f0fdf4;      /* açık yeşil bölüm zemini */
+  --color-mint: #dcfce7;           /* açık yeşil (rozet, seçili çip) */
+  --color-green: #16a34a;          /* ana yeşil: büyük düğmeler, vurgular */
+  --color-green-hover: #15803d;
+  --color-forest: #14532d;         /* koyu yeşil: başlıklar, koyu bölümler, küçük ana düğmeler */
+  --color-forest-hover: #166534;
+  --color-peach: #f97316;          /* turuncu vurgu (üstüne koyu yazı) */
+  --color-peach-hover: #ea580c;
+  --color-peach-light: #ffedd5;    /* açık turuncu */
+  --color-ivory: #fff8ee;          /* krem bölüm zemini (ana sayfa ilan carousel'i) */
+  --color-sun: #facc15;            /* sarı detay */
+  --color-sky: #e0f2fe;            /* açık mavi detay */
+  --color-blush: #fecdd3;
+  --color-lost: #f4511e;           /* "KAYIP" rozeti: kırmızı-turuncu (üstüne koyu yazı, AA) */
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-danger: #b42318;         /* form hataları (beyaz ve açık zeminlerde AA) */
+
+  /* Yazı tipleri (app/layout.tsx içinde next/font ile yüklenir) */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), var(--font-jakarta), ui-sans-serif, sans-serif;
+
+  --shadow-soft: 0 8px 24px rgba(20, 83, 45, 0.08);
+  --shadow-lift: 0 20px 44px rgba(20, 83, 45, 0.16);
+}
+
+/* Temel stiller @layer base içinde: böylece text-white gibi yardımcı sınıflar başlık rengini ezebilir. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Sabit üst menünün kapladığı alan: üst boşluk (16 px) + kart (66 px) + nefes payı. app/layout.tsx içerikten önce bu kadar boşluk bırakır. */
+    --nav-offset: 6rem;
+    /* Sayfa içi bağlantı hedefi (#kaynaklar vb.): menü yüksekliği (16 + 66 px) + 24 px boşluk. */
+    --nav-anchor: calc(16px + 66px + 24px);
+  }
+
+  /* id'li başlıklar/bölümler yapışkan menünün altında kalmasın. */
+  [id] {
+    scroll-margin-top: var(--nav-anchor);
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-forest);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Kısa kalp animasyonu (prefers-reduced-motion'da kapalı: motion-safe ile kullanılır) */
+@keyframes heart-pop {
+  0% { transform: scale(0.6); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Hero'daki "aşağı kaydır" oku gibi sayfa içi linkler yumuşak kaysın (azaltılmış harekette anında). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Kaydırınca belirme (components/decor/reveal.tsx). JS yoksa / azaltılmış harekette hiç gizlenmez. */
+.reveal {
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal[data-hidden="true"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* SSS akordeonu: varsayılan üçgeni gizle */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

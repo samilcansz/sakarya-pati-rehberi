@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <title>Örnek ilan görseli: kahverengi köpek çizimi</title>
+  <rect width="1200" height="900" fill="#DCFCE7"/>
+  <g fill="#BBF7D0" opacity="0.8">
+    <circle cx="1060" cy="150" r="80"/><circle cx="130" cy="760" r="120"/><circle cx="180" cy="140" r="36"/>
+  </g>
+  <g fill="#16A34A" opacity="0.15" transform="translate(880 620) scale(7)">
+    <ellipse cx="5.2" cy="10.6" rx="2.1" ry="2.7"/><ellipse cx="9.4" cy="6.2" rx="2.2" ry="2.9"/>
+    <ellipse cx="14.6" cy="6.2" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10.6" rx="2.1" ry="2.7"/>
+    <path d="M12 11.4c-2.4 0-4.9 2.6-5.9 4.9-.9 2.1.3 4.2 2.4 4.2 1.3 0 2.2-.6 3.5-.6s2.2.6 3.5.6c2.1 0 3.3-2.1 2.4-4.2-1-2.3-3.5-4.9-5.9-4.9Z"/>
+  </g>
+  <!-- gövde -->
+  <ellipse cx="600" cy="720" rx="240" ry="160" fill="#B45309" stroke="#1C1917" stroke-width="10"/>
+  <ellipse cx="600" cy="740" rx="120" ry="100" fill="#FDE68A"/>
+  <!-- kulaklar -->
+  <path d="M410 300 C 330 320, 320 470, 380 520 C 420 540, 450 470, 450 400 Z" fill="#78350F" stroke="#1C1917" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M790 300 C 870 320, 880 470, 820 520 C 780 540, 750 470, 750 400 Z" fill="#78350F" stroke="#1C1917" stroke-width="10" stroke-linejoin="round"/>
+  <!-- baş -->
+  <ellipse cx="600" cy="410" rx="200" ry="185" fill="#B45309" stroke="#1C1917" stroke-width="10"/>
+  <ellipse cx="600" cy="480" rx="110" ry="85" fill="#FDE68A"/>
+  <!-- tasma -->
+  <path d="M445 560 Q 600 640 755 560" fill="none" stroke="#DC2626" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="600" cy="618" r="24" fill="#FACC15" stroke="#1C1917" stroke-width="6"/>
+  <!-- yüz -->
+  <circle cx="530" cy="390" r="20" fill="#1C1917"/><circle cx="670" cy="390" r="20" fill="#1C1917"/>
+  <circle cx="537" cy="383" r="6" fill="#FFFFFF"/><circle cx="677" cy="383" r="6" fill="#FFFFFF"/>
+  <ellipse cx="600" cy="455" rx="34" ry="24" fill="#1C1917"/>
+  <path d="M600 478 L 600 500 M600 500 Q 575 525 552 505 M600 500 Q 625 525 648 505" fill="none" stroke="#1C1917" stroke-width="8" stroke-linecap="round"/>
+  <path d="M590 512 Q 600 560 612 512 Z" fill="#F472B6" stroke="#1C1917" stroke-width="5"/>
+  <!-- etiket -->
+  <rect x="900" y="40" width="260" height="64" rx="32" fill="#FFFFFF" stroke="#14532D" stroke-width="4" stroke-dasharray="12 8"/>
+  <text x="1030" y="82" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#14532D">Örnek görsel</text>
+</svg>
